@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Currency Converter — Bobokulov Shakhzod</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="top">
+    <h1>💱 Currency Converter</h1>
+    <div class="tools">
+      <button id="themeBtn" class="btn ghost" title="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Converter -->
+    <section class="card">
+      <form id="form" class="form" autocomplete="off">
+        <label class="row">
+          <span>Amount</span>
+          <input id="amount" type="number" step="0.01" min="0" placeholder="100.00" value="100" required />
+        </label>
+
+        <div class="row2">
+          <label class="row">
+            <span>From</span>
+            <select id="from"></select>
+          </label>
+          <button id="swap" class="swap" type="button" title="Swap">⇄</button>
+          <label class="row">
+            <span>To</span>
+            <select id="to"></select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button class="btn" type="submit">Convert</button>
+          <button id="useTJS" class="btn ghost" type="button">UZS ⇄ USD (quick)</button>
+        </div>
+      </form>
+
+      <div id="result" class="result">
+        <div class="line">
+          <div id="outAmount" class="big">—</div>
+          <div id="outRate" class="muted">—</div>
+        </div>
+        <div id="outMeta" class="muted small">—</div>
+        <div class="mini-actions">
+          <button id="copyBtn" class="btn ghost">📋 Copy</button>
+        </div>
+        <p id="error" class="error hidden"></p>
+      </div>
+    </section>
+
+    <!-- Chart -->
+    <section class="card">
+      <h2>Last 30 days</h2>
+      <canvas id="chart" height="240"></canvas>
+      <p class="muted small">Source: ECB via Frankfurter API (updated daily ~16:00 CET).</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    © 2025 • Built by <b>Bobokulov Shakhzod</b>
+  </footer>
+
+  <!-- Chart.js (for history line) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
